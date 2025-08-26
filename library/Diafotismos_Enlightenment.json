@@ -1,0 +1,309 @@
+{
+  "title": "Διαφωτισμός — Enlightenment (Bilingual)",
+  "mode": "station",
+  "cols": 3,
+  "cards": [
+    {
+      "id": 1,
+      "front_en": "What was the Enlightenment?",
+      "back_en": "An intellectual movement (17th–18th c.) rejecting authority, promoting reason and progress.",
+      "front_el": "Τι ήταν ο Διαφωτισμός;",
+      "back_el": "Κίνημα ιδεών (17ος–18ος αι.) που απέρριπτε την αυθεντία, πρόβαλλε τη λογική και την πρόοδο.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#22d3ee"
+    },
+    {
+      "id": 2,
+      "front_en": "Where and when did the Enlightenment peak?",
+      "back_en": "It peaked in 18th‑century France; it began in late 17th‑century England.",
+      "front_el": "Πού και πότε κορυφώθηκε ο Διαφωτισμός;",
+      "back_el": "Κορυφώθηκε στη Γαλλία τον 18ο αιώνα· ξεκίνησε στην Αγγλία στα τέλη του 17ου.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#a78bfa"
+    },
+    {
+      "id": 3,
+      "front_en": "Who were called Enlighteners?",
+      "back_en": "European intellectuals of the movement (e.g. Rousseau, Voltaire, Diderot, Montesquieu, d’Alembert).",
+      "front_el": "Ποιοι ονομάστηκαν διαφωτιστές;",
+      "back_el": "Οι Ευρωπαίοι διανοούμενοι του κινήματος (π.χ. Ρουσσώ, Βολτέρος, Ντιντερό, Μοντεσκιέ, Ντ’ Αλαμπέρ).",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#f472b6"
+    },
+    {
+      "id": 4,
+      "front_en": "What are the key features of the Enlightenment?",
+      "back_en": "Rejection of authority, critique of knowledge, belief in reason and human progress.",
+      "front_el": "Ποια είναι τα βασικά γνωρίσματα του Διαφωτισμού;",
+      "back_el": "Απόρριψη αυθεντίας, κριτική της γνώσης, πίστη στη λογική και στη διαρκή πρόοδο του ανθρώπου.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#34d399"
+    },
+    {
+      "id": 5,
+      "front_en": "What did Francis Bacon argue?",
+      "back_en": "That every scientific claim must be verified experimentally (empiricism).",
+      "front_el": "Τι υποστήριξε ο Φράνσις Μπέικον (Βάκων);",
+      "back_el": "Ότι κάθε επιστημονική θέση πρέπει να επαληθεύεται πειραματικά (εμπειρισμός).",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#f59e0b"
+    },
+    {
+      "id": 6,
+      "front_en": "What principle did René Descartes stress?",
+      "back_en": "Systematic doubt as the path to true knowledge.",
+      "front_el": "Ποια αρχή τόνισε ο Ρενέ Ντεκάρτ (Καρτέσιος);",
+      "back_el": "Τη συστηματική αμφιβολία ως δρόμο προς την αληθινή γνώση.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#60a5fa"
+    },
+    {
+      "id": 7,
+      "front_en": "What did Isaac Newton contribute?",
+      "back_en": "He formulated laws (e.g. gravity) and argued the universe operates by natural laws.",
+      "front_el": "Τι συνέβαλε ο Ισαάκ Νεύτων;",
+      "back_el": "Διατύπωσε νόμους (π.χ. παγκόσμια έλξη) και υποστήριξε ότι το σύμπαν λειτουργεί με φυσικούς νόμους.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#22d3ee"
+    },
+    {
+      "id": 8,
+      "front_en": "What are 'natural rights' in Enlightenment thought?",
+      "back_en": "Rights inherent to all (life, liberty, property, equality, freedom of thought/expression).",
+      "front_el": "Τι είναι τα «φυσικά δικαιώματα» κατά τον Διαφωτισμό;",
+      "back_el": "Δικαιώματα εγγενή σε όλους (ζωής, ελευθερίας, ιδιοκτησίας, ισότητας, ελευθερίας σκέψης/έκφρασης).",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#a78bfa"
+    },
+    {
+      "id": 9,
+      "front_en": "What is Locke’s social contract theory?",
+      "back_en": "Individuals cede some freedoms for society; if the state breaks it, the people may resist.",
+      "front_el": "Τι είναι η θεωρία του κοινωνικού συμβολαίου (Λοκ);",
+      "back_el": "Τα άτομα παραχωρούν μέρος ελευθεριών για συμβίωση· αν το κράτος παραβεί τη συμφωνία, ο λαός αντιστέκεται.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#f472b6"
+    },
+    {
+      "id": 10,
+      "front_en": "What was Rousseau’s view on power?",
+      "back_en": "Political power must lie with the people; rulers are servants of the people.",
+      "front_el": "Ποια είναι η θέση του Ρουσσώ για την εξουσία;",
+      "back_el": "Η πολιτική εξουσία πρέπει να βρίσκεται στα χέρια του λαού· οι άρχοντες είναι υπάλληλοι του λαού.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#34d399"
+    },
+    {
+      "id": 11,
+      "front_en": "What is Rousseau’s 'general will'?",
+      "back_en": "The combination of individual wills expressing the public interest via citizen participation.",
+      "front_el": "Τι είναι η «γενική βούληση» (Ρουσσώ);",
+      "back_el": "Η σύνθεση των ατομικών θελήσεων που εκφράζει το δημόσιο συμφέρον μέσω συμμετοχής του λαού.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#f59e0b"
+    },
+    {
+      "id": 12,
+      "front_en": "What did Montesquieu propose?",
+      "back_en": "The separation of powers (legislative, executive, judicial) to prevent abuse.",
+      "front_el": "Τι πρότεινε ο Μοντεσκιέ;",
+      "back_el": "Τη διάκριση των εξουσιών σε νομοθετική, εκτελεστική και δικαστική για αποτροπή κατάχρησης.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#60a5fa"
+    },
+    {
+      "id": 13,
+      "front_en": "How did the Enlightenment view religion?",
+      "back_en": "Spread of deism/atheism, criticism of the Church, emphasis on religious tolerance (cf. Voltaire).",
+      "front_el": "Πώς σχετίζεται ο Διαφωτισμός με τη θρησκεία;",
+      "back_el": "Διάδοση του ντεϊσμού/αθεΐας, κριτική στην Εκκλησία, έμφαση στην ανεξιθρησκία (βλ. Βολταίρο).",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#22d3ee"
+    },
+    {
+      "id": 14,
+      "front_en": "What was the Enlightenment’s view of education?",
+      "back_en": "Student‑centered: personal inquiry, teacher guides by questions (Rousseau, 'Émile').",
+      "front_el": "Ποια ήταν η θέση του Διαφωτισμού για την εκπαίδευση;",
+      "back_el": "Μαθητοκεντρική: προσωπική αναζήτηση, ο δάσκαλος οδηγεί με ερωτήσεις (Ρουσσώ, «Αιμίλιος»).",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#a78bfa"
+    },
+    {
+      "id": 15,
+      "front_en": "What is Physiocracy?",
+      "back_en": "A French school: the economy should run 'naturally', free from mercantilist controls (Quesnay).",
+      "front_el": "Τι είναι η φυσιοκρατία;",
+      "back_el": "Γαλλικό ρεύμα: η οικονομία να λειτουργεί «φυσικά», χωρίς μερκαντιλιστικές παρεμβάσεις (Κενέ).",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#f472b6"
+    },
+    {
+      "id": 16,
+      "front_en": "What was Adam Smith’s contribution?",
+      "back_en": "He founded economic liberalism: peace, low taxes, fair justice; the rest follows naturally.",
+      "front_el": "Ποια η συμβολή του Άνταμ Σμιθ;",
+      "back_el": "Θεμελίωσε τον οικονομικό φιλελευθερισμό: ειρήνη, χαμηλοί φόροι, ανεκτική δικαιοσύνη· τα υπόλοιπα προκύπτουν φυσικά.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#34d399"
+    },
+    {
+      "id": 17,
+      "front_en": "What is 'enlightened despotism'?",
+      "back_en": "A form of absolutism adopting some Enlightenment ideas to run the state more effectively.",
+      "front_el": "Τι είναι η «φωτισμένη δεσποτεία»;",
+      "back_el": "Μορφή απόλυτης μοναρχίας που υιοθέτησε μερικές ιδέες του Διαφωτισμού για αποτελεσματικότερο κράτος.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#f59e0b"
+    },
+    {
+      "id": 18,
+      "front_en": "Give examples of enlightened despots.",
+      "back_en": "Frederick II (Prussia), Maria Theresa and Joseph II (Austria), Catherine II (Russia).",
+      "front_el": "Ονόμασε παραδείγματα φωτισμένων δεσποτών.",
+      "back_el": "Φρειδερίκος Β΄ (Πρωσία), Μαρία Θηρεσία και Ιωσήφ Β΄ (Αυστρία), Αικατερίνη Β΄ (Ρωσία).",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#60a5fa"
+    },
+    {
+      "id": 19,
+      "front_en": "Which great revolutions did the Enlightenment influence?",
+      "back_en": "The American and the French Revolutions of the 18th century.",
+      "front_el": "Ποιες μεγάλες επαναστάσεις επηρέασε ο Διαφωτισμός;",
+      "back_el": "Την αμερικανική και τη γαλλική επανάσταση του 18ου αιώνα.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#22d3ee"
+    },
+    {
+      "id": 20,
+      "front_en": "What democratic principles did it establish?",
+      "back_en": "E.g. separation of powers, natural rights, popular sovereignty.",
+      "front_el": "Ποιες δημοκρατικές αρχές θεμελίωσε;",
+      "back_el": "Π.χ. διάκριση εξουσιών, φυσικά δικαιώματα, λαϊκή κυριαρχία.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#a78bfa"
+    },
+    {
+      "id": 21,
+      "front_en": "What demographic/economic changes preceded it?",
+      "back_en": "Population growth, agricultural revolution, triangular trade, capital accumulation.",
+      "front_el": "Ποιες δημογραφικές/οικονομικές εξελίξεις 17ου–18ου αι. προηγήθηκαν;",
+      "back_el": "Αύξηση πληθυσμού, αγροτική επανάσταση, τριγωνικό εμπόριο, συσσώρευση κεφαλαίων.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#f472b6"
+    },
+    {
+      "id": 22,
+      "front_en": "Where and when did industrialization begin?",
+      "back_en": "In Britain, ca. 1750–1780: the early Industrial Revolution.",
+      "front_el": "Πού και πότε ξεκίνησε η εκβιομηχάνιση;",
+      "back_el": "Στη Μ. Βρετανία περίπου 1750–1780: πρώιμη βιομηχανική επανάσταση.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#34d399"
+    },
+    {
+      "id": 23,
+      "front_en": "What were the social effects of early industrialization?",
+      "back_en": "Intense labor, child labor, low pay for women; big profits for entrepreneurs.",
+      "front_el": "Κοινωνικές επιπτώσεις εκβιομηχάνισης (μαρτυρία Mather);",
+      "back_el": "Εντατική εργασία, παιδική εργασία, χαμηλές αμοιβές για γυναίκες· μεγάλα κέρδη για επιχειρηματίες.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#f59e0b"
+    },
+    {
+      "id": 24,
+      "front_en": "What was Europe’s political setting before?",
+      "back_en": "Absolute monarchy almost everywhere; exception: Britain after the Glorious Revolution (1688).",
+      "front_el": "Ποιο ήταν το πολιτικό πλαίσιο στην Ευρώπη πριν;",
+      "back_el": "Απόλυτη μοναρχία σχεδόν παντού· εξαίρεση η Μ. Βρετανία μετά την Ένδοξη Επανάσταση (1688).",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#60a5fa"
+    },
+    {
+      "id": 25,
+      "front_en": "What was the 'triangular trade'?",
+      "back_en": "Trade between Europe, Africa, and the Americas that boosted capital accumulation.",
+      "front_el": "Τι είναι το «τριγωνικό εμπόριο»;",
+      "back_el": "Εμπόριο ανάμεσα σε Ευρώπη, Αφρική και Αμερική που ενίσχυσε τη συσσώρευση κεφαλαίων.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#22d3ee"
+    }
+  ],
+  "teams": [
+    {
+      "id": 1,
+      "name": "Team A",
+      "score": 0
+    },
+    {
+      "id": 2,
+      "name": "Team B",
+      "score": 0
+    },
+    {
+      "id": 3,
+      "name": "Team C",
+      "score": 0
+    },
+    {
+      "id": 4,
+      "name": "Team D",
+      "score": 0
+    },
+    {
+      "id": 5,
+      "name": "Team E",
+      "score": 0
+    }
+  ]
+}

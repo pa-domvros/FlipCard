@@ -1,0 +1,492 @@
+{
+  "title": "Verbs of Motion",
+  "mode": "station",
+  "cols": 5,
+  "cards": [
+    {
+      "id": 1,
+      "front_en": "Amble",
+      "back_en": "To walk or move at a slow, relaxed pace. Example: They ambled along the riverbank, enjoying the afternoon sun.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#22d3ee"
+    },
+    {
+      "id": 2,
+      "front_en": "Hike",
+      "back_en": "To walk for a long distance, especially across the country or in the woods. Example: We plan to hike the entire trail this weekend.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#a78bfa"
+    },
+    {
+      "id": 3,
+      "front_en": "Hobble",
+      "back_en": "To walk in an awkward way, typically because of pain from an injury. Example: After twisting his ankle, he could only hobble back to the car.",
+      "points": 3,
+      "revealed": false,
+      "completed": false,
+      "edge": "#f472b6"
+    },
+    {
+      "id": 4,
+      "front_en": "Limp",
+      "back_en": "To walk with difficulty, typically because one leg or foot is hurt. Example: The injured dog limped home.",
+      "points": 2,
+      "revealed": false,
+      "completed": false,
+      "edge": "#fb923c"
+    },
+    {
+      "id": 5,
+      "front_en": "Lumber",
+      "back_en": "To move in a slow, heavy, awkward way. Example: The big bear lumbered through the woods.",
+      "points": 3,
+      "revealed": false,
+      "completed": false,
+      "edge": "#4ade80"
+    },
+    {
+      "id": 6,
+      "front_en": "March",
+      "back_en": "To walk in a military manner with a regular, measured tread. Example: The soldiers marched in perfect formation.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#22d3ee"
+    },
+    {
+      "id": 7,
+      "front_en": "Pace",
+      "back_en": "To walk back and forth in a small area, often because of nervousness or impatience. Example: He paced the room while waiting for the phone call.",
+      "points": 2,
+      "revealed": false,
+      "completed": false,
+      "edge": "#a78bfa"
+    },
+    {
+      "id": 8,
+      "front_en": "Parade",
+      "back_en": "To walk or march in public in a formal procession or ceremony. Example: The winning team will parade through the city streets.",
+      "points": 2,
+      "revealed": false,
+      "completed": false,
+      "edge": "#f472b6"
+    },
+    {
+      "id": 9,
+      "front_en": "Plod",
+      "back_en": "To walk doggedly and slowly with heavy steps. Example: The exhausted donkey plodded up the steep hill.",
+      "points": 3,
+      "revealed": false,
+      "completed": false,
+      "edge": "#fb923c"
+    },
+    {
+      "id": 10,
+      "front_en": "Ramble",
+      "back_en": "To walk for pleasure, typically without a definite route. Example: We spent the afternoon rambling through the countryside.",
+      "points": 2,
+      "revealed": false,
+      "completed": false,
+      "edge": "#4ade80"
+    },
+    {
+      "id": 11,
+      "front_en": "Saunter",
+      "back_en": "To walk in a slow, relaxed manner, without hurry or effort. Example: She sauntered into the room as if she owned the place.",
+      "points": 2,
+      "revealed": false,
+      "completed": false,
+      "edge": "#22d3ee"
+    },
+    {
+      "id": 12,
+      "front_en": "Shuffle",
+      "back_en": "To walk by dragging one's feet along or without lifting them fully from the ground. Example: The old man shuffled across the floor in his slippers.",
+      "points": 2,
+      "revealed": false,
+      "completed": false,
+      "edge": "#a78bfa"
+    },
+    {
+      "id": 13,
+      "front_en": "Stomp",
+      "back_en": "To tread heavily and noisily. Example: The toddler stomped his feet in a tantrum.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#f472b6"
+    },
+    {
+      "id": 14,
+      "front_en": "Stroll",
+      "back_en": "To walk in a leisurely way. Example: The couple went for a romantic stroll in the park.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#fb923c"
+    },
+    {
+      "id": 15,
+      "front_en": "Strut",
+      "back_en": "To walk with a stiff, erect, and apparently arrogant or conceited gait. Example: The peacock strutted across the lawn, displaying its feathers.",
+      "points": 2,
+      "revealed": false,
+      "completed": false,
+      "edge": "#4ade80"
+    },
+    {
+      "id": 16,
+      "front_en": "Swagger",
+      "back_en": "To walk or behave in a very confident and typically arrogant or aggressive way. Example: He swaggered onto the stage, full of confidence.",
+      "points": 2,
+      "revealed": false,
+      "completed": false,
+      "edge": "#22d3ee"
+    },
+    {
+      "id": 17,
+      "front_en": "Tiptoe",
+      "back_en": "To walk on the tips of one's toes with the heels raised. Example: She had to tiptoe past the baby's room to avoid waking him.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#a78bfa"
+    },
+    {
+      "id": 18,
+      "front_en": "Trek",
+      "back_en": "To go on a long, arduous journey, typically on foot. Example: They plan to trek across the Himalayas next year.",
+      "points": 2,
+      "revealed": false,
+      "completed": false,
+      "edge": "#f472b6"
+    },
+    {
+      "id": 19,
+      "front_en": "Trudge",
+      "back_en": "To walk slowly and with heavy steps, typically because of exhaustion or harsh conditions. Example: The workers trudged home through the deep snow.",
+      "points": 2,
+      "revealed": false,
+      "completed": false,
+      "edge": "#fb923c"
+    },
+    {
+      "id": 20,
+      "front_en": "Waddle",
+      "back_en": "To walk with short steps and a clumsy swaying motion, like a duck. Example: The penguin waddled to the edge of the water.",
+      "points": 2,
+      "revealed": false,
+      "completed": false,
+      "edge": "#4ade80"
+    },
+    {
+      "id": 21,
+      "front_en": "Wander",
+      "back_en": "To walk or move in a leisurely, casual, or aimless way. Example: He loves to wander through old bookstores for hours.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#22d3ee"
+    },
+    {
+      "id": 22,
+      "front_en": "Bolt",
+      "back_en": "To run away suddenly. Example: The horse bolted when it heard the loud noise.",
+      "points": 2,
+      "revealed": false,
+      "completed": false,
+      "edge": "#a78bfa"
+    },
+    {
+      "id": 23,
+      "front_en": "Bound",
+      "back_en": "To walk or run with leaping strides. Example: The deer bounded gracefully across the field.",
+      "points": 2,
+      "revealed": false,
+      "completed": false,
+      "edge": "#f472b6"
+    },
+    {
+      "id": 24,
+      "front_en": "Charge",
+      "back_en": "To move forward quickly and aggressively. Example: The bull charged at the matador's red cape.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#fb923c"
+    },
+    {
+      "id": 25,
+      "front_en": "Dash",
+      "back_en": "To run or travel somewhere in a great hurry. Example: I have to dash to the store before it closes.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#4ade80"
+    },
+    {
+      "id": 26,
+      "front_en": "Flee",
+      "back_en": "To run away from a place or situation of danger. Example: The villagers had to flee the approaching wildfire.",
+      "points": 2,
+      "revealed": false,
+      "completed": false,
+      "edge": "#22d3ee"
+    },
+    {
+      "id": 27,
+      "front_en": "Gallop",
+      "back_en": "To run at the fastest pace, with all four feet off the ground at once in each stride (like a horse). Example: The horse galloped across the finish line.",
+      "points": 2,
+      "revealed": false,
+      "completed": false,
+      "edge": "#a78bfa"
+    },
+    {
+      "id": 28,
+      "front_en": "Hurtle",
+      "back_en": "To move at a great speed, typically in a wildly uncontrolled manner. Example: The out-of-control car hurtled towards the wall.",
+      "points": 3,
+      "revealed": false,
+      "completed": false,
+      "edge": "#f472b6"
+    },
+    {
+      "id": 29,
+      "front_en": "Jog",
+      "back_en": "To run at a steady, gentle pace. Example: I jog for thirty minutes every morning.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#fb923c"
+    },
+    {
+      "id": 30,
+      "front_en": "Lope",
+      "back_en": "To run or move with a long, bounding stride. Example: The wolf loped through the forest, its pace easy and tireless.",
+      "points": 3,
+      "revealed": false,
+      "completed": false,
+      "edge": "#4ade80"
+    },
+    {
+      "id": 31,
+      "front_en": "Race",
+      "back_en": "To compete with another to see who is the fastest. Example: The children decided to race to the end of the street.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#22d3ee"
+    },
+    {
+      "id": 32,
+      "front_en": "Scamper",
+      "back_en": "(of a small child or animal) to run with quick, light steps. Example: The kittens scampered away when they saw the dog.",
+      "points": 2,
+      "revealed": false,
+      "completed": false,
+      "edge": "#a78bfa"
+    },
+    {
+      "id": 33,
+      "front_en": "Scurry",
+      "back_en": "To move hurriedly with short, quick steps. Example: The mouse scurried across the kitchen floor.",
+      "points": 2,
+      "revealed": false,
+      "completed": false,
+      "edge": "#f472b6"
+    },
+    {
+      "id": 34,
+      "front_en": "Sprint",
+      "back_en": "To run at full speed over a short distance. Example: The athlete had to sprint the final 100 meters.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#fb923c"
+    },
+    {
+      "id": 35,
+      "front_en": "Trot",
+      "back_en": "To proceed at a pace faster than a walk (slower than a gallop). Example: The horse slowed from a gallop to a trot.",
+      "points": 2,
+      "revealed": false,
+      "completed": false,
+      "edge": "#4ade80"
+    },
+    {
+      "id": 36,
+      "front_en": "Advance",
+      "back_en": "To move forward in a purposeful way. Example: The army began to advance on the enemy's position.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#22d3ee"
+    },
+    {
+      "id": 37,
+      "front_en": "Clamber",
+      "back_en": "To climb or move in an awkward and laborious way. Example: The children clambered over the rocks to get to the beach.",
+      "points": 3,
+      "revealed": false,
+      "completed": false,
+      "edge": "#a78bfa"
+    },
+    {
+      "id": 38,
+      "front_en": "Crawl",
+      "back_en": "To move forward on the hands and knees or by dragging the body close to the ground. Example: The baby is just learning to crawl.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#f472b6"
+    },
+    {
+      "id": 39,
+      "front_en": "Creep",
+      "back_en": "To move slowly and carefully to avoid being heard or noticed. Example: The cat crept silently towards the unsuspecting bird.",
+      "points": 2,
+      "revealed": false,
+      "completed": false,
+      "edge": "#fb923c"
+    },
+    {
+      "id": 40,
+      "front_en": "Glide",
+      "back_en": "To move with a smooth, continuous motion, seemingly without effort. Example: The swan glided across the surface of the lake.",
+      "points": 2,
+      "revealed": false,
+      "completed": false,
+      "edge": "#4ade80"
+    },
+    {
+      "id": 41,
+      "front_en": "Leap",
+      "back_en": "To jump or spring a long way, to a great height, or with great force. Example: The frog leaped from one lily pad to another.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#22d3ee"
+    },
+    {
+      "id": 42,
+      "front_en": "Lurch",
+      "back_en": "To make an abrupt, unsteady, uncontrolled movement. Example: The train lurched forward, and he almost lost his balance.",
+      "points": 3,
+      "revealed": false,
+      "completed": false,
+      "edge": "#a78bfa"
+    },
+    {
+      "id": 43,
+      "front_en": "Meander",
+      "back_en": "To follow a winding course. Example: The river meanders through the valley.",
+      "points": 3,
+      "revealed": false,
+      "completed": false,
+      "edge": "#f472b6"
+    },
+    {
+      "id": 44,
+      "front_en": "Pounce",
+      "back_en": "To spring or swoop suddenly so as to seize or attack. Example: The lioness waited for the right moment to pounce on the zebra.",
+      "points": 2,
+      "revealed": false,
+      "completed": false,
+      "edge": "#fb923c"
+    },
+    {
+      "id": 45,
+      "front_en": "Prowl",
+      "back_en": "To move around restlessly and stealthily, especially in search of prey. Example: A tiger was prowling in the jungle.",
+      "points": 2,
+      "revealed": false,
+      "completed": false,
+      "edge": "#4ade80"
+    },
+    {
+      "id": 46,
+      "front_en": "Roam",
+      "back_en": "To move about or travel aimlessly, especially over a wide area. Example: Wild horses roam freely across the plains.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#22d3ee"
+    },
+    {
+      "id": 47,
+      "front_en": "Scramble",
+      "back_en": "To move or climb quickly but with difficulty, often using one's hands. Example: He had to scramble up the steep, muddy bank.",
+      "points": 2,
+      "revealed": false,
+      "completed": false,
+      "edge": "#a78bfa"
+    },
+    {
+      "id": 48,
+      "front_en": "Slide",
+      "back_en": "To move smoothly along a surface while maintaining continuous contact with it. Example: The children love to slide down the snowy hill.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#f472b6"
+    },
+    {
+      "id": 49,
+      "front_en": "Slither",
+      "back_en": "To move smoothly over a surface with a twisting or oscillating motion. Example: We watched the snake slither into the undergrowth.",
+      "points": 2,
+      "revealed": false,
+      "completed": false,
+      "edge": "#fb923c"
+    },
+    {
+      "id": 50,
+      "front_en": "Stalk",
+      "back_en": "To pursue or approach stealthily. Example: The photographer had to stalk the rare bird for hours to get a good picture.",
+      "points": 2,
+      "revealed": false,
+      "completed": false,
+      "edge": "#4ade80"
+    },
+    {
+      "id": 51,
+      "front_en": "Stumble",
+      "back_en": "To trip or momentarily lose one's balance; almost fall. Example: He stumbled on the uneven pavement but managed not to fall.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#22d3ee"
+    },
+    {
+      "id": 52,
+      "front_en": "Tumble",
+      "back_en": "To fall suddenly, clumsily, or headlong. Example: The acrobats tumbled across the mat.",
+      "points": 1,
+      "revealed": false,
+      "completed": false,
+      "edge": "#a78bfa"
+    }
+  ],
+  "teams": [
+    {
+      "id": 1,
+      "name": "Team A",
+      "score": 0
+    },
+    {
+      "id": 2,
+      "name": "Team B",
+      "score": 0
+    },
+    {
+      "id": 3,
+      "name": "Team C",
+      "score": 0
+    }
+  ]
+}

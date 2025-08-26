@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flip‑Card Station Race</title>
+  <style>
+    /* ===== Reel‑style visual with theme-aware tokens ===== */
+    :root{
+      --bg:#0f172a;            /* deep slate */
+      --panel:#0b1222;         /* darker panel */
+      --ink:#e5e7eb;           /* light text */
+      --muted:#94a3b8;         /* muted text */
+      --accent:#22d3ee;        /* cyan accent */
+      --accent2:#a78bfa;       /* violet accent */
+      --card:#111827;          /* card body */
+      --cardEdge:#22d3ee;      /* colored edge */
+      --btnBg:#0b1222;         /* controls bg */
+      --btnText:#e5e7eb;       /* controls text */
+      --btnBorder:rgba(255,255,255,.18);
+      --chipBg:#0b1222;
+      --chipBorder:rgba(255,255,255,.18);
+      --creditColor:#ef4444;   /* prominent credit/footer color */
+      --edgeWidth:8px;
+      --radius:18px;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    body{margin:0; font: 16px/1.45 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; color:var(--ink); background: radial-gradient(1200px 600px at 10% -10%, rgba(34,211,238,.25), transparent), radial-gradient(900px 500px at 110% 0%, rgba(167,139,250,.20), transparent), var(--bg);}    
+    .wrap{max-width:1200px;margin:0 auto;padding:18px 16px 90px}
+
+    /* Header bar */
+    .bar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:6px}
+    .title{font-size:clamp(22px,3.4vw,34px);font-weight:700;letter-spacing:.2px;}
+    .subtitle{color:var(--muted);margin-top:4px}
+.credit{
+  color: var(--creditColor);
+  font-size: 13px;
+  margin: 8px 0 14px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  text-shadow: 0 1px 0 rgba(0,0,0,.15);
+}
+
+
+    .controls{display:flex;flex-wrap:wrap;gap:8px}
+    .btn{appearance:none;border:1px solid var(--btnBorder);background:var(--btnBg);color:var(--btnText);padding:9px 12px;border-radius:14px;cursor:pointer;box-shadow:var(--shadow)}
+    .btn:hover{border-color:rgba(255,255,255,.28)}
+    .chip{padding:6px 10px;border-radius:999px;border:1px solid var(--chipBorder);background:var(--chipBg);color:var(--btnText)}
+    .btn.startgame{background:linear-gradient(180deg, rgba(34,211,238,.25), rgba(167,139,250,.25)); border-color: rgba(255,255,255,.28)}
+
+    /* Layout */
+    .grid{display:grid;grid-template-columns:1fr;gap:16px}
+    @media(min-width:980px){.grid{grid-template-columns:360px 1fr}}
+
+    .panel{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.10);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+    .panel h2{margin:0 0 8px;font-size:15px;color:#cbd5e1;font-weight:600}
+
+    input, select, textarea{width:100%;background:var(--panel);border:1px solid var(--chipBorder);color:var(--ink);padding:8px 10px;border-radius:12px;font:inherit}
+    textarea{resize:vertical}
+
+    /* Cards */
+    #cards{display:grid;gap:12px;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr))}
+    .card{position:relative;background:var(--card);border-radius:var(--radius);border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow);overflow:hidden}
+    .edge{position:absolute;left:0;top:0;bottom:0;width:var(--edgeWidth);background:var(--cardEdge)}
+    .head{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:rgba(255,255,255,.04)}
+    .head .meta{color:#b6c3d6;font-size:12px}
+    .actions{display:flex;gap:6px}
+    .badge{background:var(--btnBg);border:1px solid var(--chipBorder);color:var(--btnText);padding:6px 10px;border-radius:12px;cursor:pointer}
+    .body{padding:14px}
+    .row2{display:grid;gap:10px}
+    @media(min-width:760px){.row2{grid-template-columns:1fr 1fr}}
+    .block{background:var(--panel);border:1px dashed rgba(255,255,255,.16);border-radius:14px;padding:10px}
+    .label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9fb1c6}
+    .content{margin-top:6px;white-space:pre-wrap}
+    .dim{opacity:.7}
+
+    /* Teams */
+    .team{display:flex;align-items:center;gap:8px;border:1px solid var(--chipBorder);border-radius:12px;padding:8px;margin:6px 0;background:var(--panel)}
+    .mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New"}
+
+    /* Progress */
+    .progress-wrap{margin-top:10px}
+    .progress-bar{height:10px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+    .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s ease}
+    .progress-note{font-size:12px;color:#b6c3d6;margin-top:6px}
+
+    /* Footer */
+    footer{position:relative;margin-top:24px;text-align:center;color:var(--creditColor)}
+footer .line{
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  text-shadow: 0 1px 0 rgba(0,0,0,.15);
+}
+
+
+    /* Print */
+    @media print{ .controls,.actions,#styleWrap,#langWrap,#timerSet,#columnsWrap,#importWrap{display:none!important} body{background:#fff;color:#111} .wrap{padding:0} .card{break-inside:avoid} footer{color:#111} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="bar">
+      <div>
+        <div class="title" id="title"></div>
+        <div class="subtitle" id="subtitle"></div>
+        <div class="credit"><i><strong>Devised by Panagiotis Domvros, English and Drama Teacher</i></strong></div>
+      </div>
+      <div class="controls">
+        <button class="btn startgame" onclick="startGame()">▶︎ <span data-i18n="startGame"></span></button>
+        <span id="langWrap" class="chip"><button class="btn" id="btn-lang">EN ⇄ ΕΛ</button></span>
+        <span id="styleWrap" class="chip">
+          <label style="font-size:12px;color:#b6c3d6;">Style</label>
+          <select id="styleSel" style="width:auto">
+            <option value="reel">Reel (bold)</option>
+            <option value="light">Light</option>
+            <option value="chalk" selected>Chalkboard</option>
+          </select>
+        </span>
+        <button class="btn" onclick="window.print()">🖨️ <span data-i18n="print"></span></button>
+        <button class="btn" onclick="shuffleCards()">🔀 <span data-i18n="shuffle"></span></button>
+        <button class="btn" onclick="resetAll()">♻️ <span data-i18n="reset"></span></button>
+        <button class="btn" onclick="toggleEdit()" id="editBtn">✏️ <span data-i18n="edit"></span></button>
+        <span id="columnsWrap" class="chip">
+          <span style="font-size:12px;color:#b6c3d6" data-i18n="columns"></span>
+          <select id="sel-cols" style="width:auto" onchange="setColumns(this.value)"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+        </span>
+        <span id="importWrap" class="chip">
+          <button class="btn" onclick="exportJSON()">Copy JSON</button>
+          <button class="btn" onclick="exportJSONFile()">Save JSON File</button>
+          <label class="btn" for="file-import" style="cursor:pointer">Import JSON</label>
+          <input type="file" id="file-import" accept="application/json" style="display:none"/>
+        </span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <aside>
+        <section class="panel">
+          <h2>⏱️ <span data-i18n="timer"></span></h2>
+          <div style="display:flex;align-items:center;justify-content:space-between"><div class="mono" id="timer">00:00</div>
+            <div class="controls" id="timerControls">
+              <button class="btn" onclick="startTimer()" data-i18n="start"></button>
+              <button class="btn" onclick="pauseTimer()" data-i18n="pause"></button>
+              <button class="btn" onclick="resetTimer()" data-i18n="treset"></button>
+            </div>
+          </div>
+          <div id="timerSet" class="controls" style="margin-top:8px">
+            <span style="font-size:12px;color:#b6c3d6" data-i18n="setTo"></span>
+            <input type="number" id="minSet" value="0" min="0" style="width:72px" class="chip"/>:
+            <input type="number" id="secSet" value="0" min="0" max="59" style="width:72px" class="chip"/>
+            <button class="btn" onclick="setTimerFromInputs()" data-i18n="apply"></button>
+            <label class="chip" style="display:flex;align-items:center;gap:.35rem"><input type="checkbox" id="countdownToggle"/> <span data-i18n="countdown"></span></label>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>🎯 <span data-i18n="teams"></span></h2>
+          <div class="controls"><button class="btn" onclick="addTeam()">+ <span data-i18n="addTeam"></span></button></div>
+          <div id="teams"></div>
+          <div class="progress-wrap">
+            <div class="label">Progress</div>
+            <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+            <div id="progressNote" class="progress-note">Completed: 0 / 0</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>⚙️ <span data-i18n="settings"></span></h2>
+          <label style="font-size:12px;color:#b6c3d6" data-i18n="titleLbl"></label>
+          <input id="inp-title" />
+          <div style="height:8px"></div>
+          <label style="font-size:12px;color:#b6c3d6" data-i18n="modeLbl"></label>
+          <select id="sel-mode"><option value="station">Station Race </option><option value="whole">Whole‑Class </option></select>
+        </section>
+      </aside>
+
+      <main>
+        <section class="panel">
+          <div class="bar" style="margin:0 0 8px;align-items:center">
+            <h2>🧩 <span data-i18n="cards"></span></h2>
+            <div class="controls"><button class="btn" onclick="addCardProtected()">+ <span data-i18n="addCard"></span></button></div>
+          </div>
+          <div id="cards" style="--cols:1"></div>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      <div class="line"><i><strong>✨✍️ Devised by Panagiotis Domvros, English and Drama Teacher, All Rights Reserved ✍️✨</i></strong></div>
+    </footer>
+  </div>
+
+  <script>
+    /* ===== i18n ===== */
+    const STR={
+      en:{title:'Flip‑Card Station Race',subtitle:'Edit the cards, pick a mode, start the timer, and let teams rotate through stations or play rapid‑fire as a class.',print:'Print',shuffle:'Shuffle',reset:'Reset',edit:'Edit',done:'Done',columns:'Columns',timer:'Timer',start:'Start',pause:'Pause',treset:'Reset',setTo:'Set to',apply:'Apply',countdown:'Countdown',teams:'Teams',addTeam:'Add Team',cards:'Cards',addCard:'Add Card',front:'Front',back:'Back',hidden:'(Hidden)',points:'pt',undo:'Undo',complete:'Complete',reveal:'Reveal',hide:'Hide',del:'Delete',settings:'Settings',titleLbl:'Title',modeLbl:'Mode',enterPass:'Enter password',wrongPass:'Wrong password',startGame:'Start Game'},
+      el:{title:'Αγώνας Καρτών Σταθμών',subtitle:'Επεξεργαστείτε τις κάρτες, επιλέξτε λειτουργία, ξεκινήστε το χρονόμετρο και αφήστε τις ομάδες να περιστρέφονται στους σταθμούς ή παίξτε γρήγορο γύρο στην ολομέλεια.',print:'Εκτύπωση',shuffle:'Ανακάτεμα',reset:'Μηδενισμός',edit:'Επεξεργασία',done:'Τέλος',columns:'Στήλες',timer:'Χρονόμετρο',start:'Έναρξη',pause:'Παύση',treset:'Επαναφορά',setTo:'Ορισμός σε',apply:'Εφαρμογή',countdown:'Αντίστροφη μέτρηση',teams:'Ομάδες',addTeam:'Προσθήκη Ομάδας',cards:'Κάρτες',addCard:'Προσθήκη Κάρτας',front:'Μπροστά',back:'Πίσω',hidden:'(Κρυφό)',points:'β.',undo:'Αναίρεση',complete:'Ολοκλήρωση',reveal:'Αποκάλυψη',hide:'Απόκρυψη',del:'Διαγραφή',settings:'Ρυθμίσεις',titleLbl:'Τίτλος',modeLbl:'Λειτουργία',enterPass:'Κωδικός',wrongPass:'Λάθος κωδικός',startGame:'Έναρξη Παιχνιδιού'}
+    };
+    let LANG='en';
+    function t(k){return (STR[LANG]&&STR[LANG][k])||k}
+
+    /* ===== Theme presets (Light fixed) ===== */
+    const THEMES={
+      reel:{'--bg':'#0f172a','--panel':'#0b1222','--ink':'#e5e7eb','--muted':'#94a3b8','--accent':'#22d3ee','--accent2':'#a78bfa','--card':'#111827','--cardEdge':'#22d3ee','--btnBg':'#0b1222','--btnText':'#e5e7eb','--btnBorder':'rgba(255,255,255,.18)','--chipBg':'#0b1222','--chipBorder':'rgba(255,255,255,.18)','--creditColor':'#ef4444'},
+      light:{'--bg':'#f6f7fb','--panel':'#ffffff','--ink':'#0f172a','--muted':'#64748b','--accent':'#4f46e5','--accent2':'#06b6d4','--card':'#ffffff','--cardEdge':'#4f46e5','--btnBg':'#ffffff','--btnText':'#0f172a','--btnBorder':'#cbd5e1','--chipBg':'#f8fafc','--chipBorder':'#e2e8f0','--creditColor':'#b91c1c'},
+      chalk:{'--bg':'#0b3d0b','--panel':'#0e4a0e','--ink':'#e7fbe7','--muted':'#b7e3b7','--accent':'#facc15','--accent2':'#34d399','--card':'#105010','--cardEdge':'#facc15','--btnBg':'#0f5a0f','--btnText':'#e7fbe7','--btnBorder':'rgba(231,251,231,.3)','--chipBg':'#0f5a0f','--chipBorder':'rgba(231,251,231,.3)','--creditColor':'#ffb4b4'}
+    };
+    function applyTheme(name){ const th=THEMES[name]||THEMES.reel; for(const k in th){ document.documentElement.style.setProperty(k, th[k]); } }
+
+    /* ===== State ===== */
+    const DEFAULT_CARD = (i)=>({id:i,front_en:`Prompt ${i}`,back_en:`Answer ${i}`,front_el:`Ερώτηση ${i}`,back_el:`Απάντηση ${i}`,points:1,revealed:false,completed:false, edge: pickEdge(i)});
+    let cards = Array.from({length:20},(_,i)=>DEFAULT_CARD(i+1));
+    let teams = [
+      {id:1,name:'Team A',score:0},
+      {id:2,name:'Team B',score:0},
+      {id:3,name:'Team C',score:0},
+      {id:4,name:'Team D',score:0},
+      {id:5,name:'Team E',score:0},
+    ];
+    let columns=1; // default 1
+    let editing=false;
+
+    // Timer (count up / countdown + setter)
+    let seconds=0; let timer=null; let isCountdown=false;
+
+    /* ===== Helpers ===== */
+    function $(s,root=document){return root.querySelector(s)}
+    function esc(s){return String(s).replace(/[&<>"']/g,(x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x])))}
+    function nextId(list){return list.length? Math.max(...list.map(x=>x.id))+1:1}
+    function timePretty(){const m=String(Math.floor(seconds/60)).padStart(2,'0');const s=String(Math.floor(seconds%60)).padStart(2,'0');return `${m}:${s}`}
+    function pickEdge(i){ const palette=['#22d3ee','#a78bfa','#f472b6','#34d399','#f59e0b','#60a5fa']; return palette[(i-1)%palette.length]; }
+
+    /* ===== Render ===== */
+    function render(){
+      // Header
+      $('#title').textContent=t('title');
+      $('#subtitle').textContent=t('subtitle');
+      document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.getAttribute('data-i18n')));
+      $('#editBtn').innerHTML=(editing?'✅ ':'✏️ ')+t(editing?'done':'edit');
+
+      // Columns
+      $('#cards').style.setProperty('--cols', columns);
+      $('#sel-cols').value=String(columns);
+
+      // Timer
+      $('#timer').textContent=timePretty();
+
+      // Teams
+      $('#teams').innerHTML = teams.map(tm=>`
+        <div class="team">
+          <input value="${esc(tm.name)}" onchange="editTeam(${tm.id},this.value)"/>
+          <button class="btn" onclick="changeScore(${tm.id},-1)">−</button>
+          <span class="mono">${tm.score}</span>
+          <button class="btn" onclick="changeScore(${tm.id},1)">+</button>
+          <button class="btn" onclick="removeTeam(${tm.id})">✕</button>
+        </div>`).join('');
+
+      // Cards
+      $('#cards').innerHTML = cards.map(c=>{
+        const front = LANG==='en'?c.front_en:c.front_el;
+        const back  = LANG==='en'?c.back_en :c.back_el;
+        return `
+          <article class="card ${c.completed?'dim':''}">
+            <div class="edge" style="background:${c.edge}"></div>
+            <div class="head">
+              <div class="meta mono">#${c.id} · ${c.points}${t('points')}</div>
+              <div class="actions">
+                <button class="badge" onclick="toggleComplete(${c.id})">${c.completed?t('undo'):t('complete')}</button>
+                <button class="badge" onclick="toggleReveal(${c.id})">${c.revealed?t('hide'):t('reveal')}</button>
+<button class="badge" onclick="removeCardProtected(${c.id})">${t('del')}</button>
+
+              </div>
+            </div>
+            <div class="body">
+              ${editing?`
+                <div class="row2">
+                  <div class="block"><div class="label">${t('front')} (${LANG.toUpperCase()})</div><textarea rows="3" onchange="editCard(${c.id},'front_${LANG}',this.value)">${esc(front)}</textarea></div>
+                  <div class="block"><div class="label">${t('back')} (${LANG.toUpperCase()})</div><textarea rows="3" onchange="editCard(${c.id},'back_${LANG}',this.value)">${esc(back)}</textarea></div>
+                </div>
+                <div style="margin-top:8px" class="label">${t('points')} <input type="number" style="width:84px;margin-left:6px" value="${c.points}" min="0" onchange="editCard(${c.id},'points',this.value)"/></div>
+              `:`
+                <div class="row2">
+                  <div class="block"><div class="label">${t('front')}</div><div class="content">${esc(front)}</div></div>
+                  <div class="block"><div class="label">${t('back')}</div><div class="content">${c.revealed?esc(back):`<span style='opacity:.6'>${t('hidden')}</span>`}</div></div>
+                </div>
+              `}
+            </div>
+          </article>`
+      }).join('');
+
+      // Progress update
+      const done = cards.filter(c=>c.completed).length;
+      const total = cards.length;
+      $('#progressFill').style.width = total? `${Math.round(100*done/total)}%` : '0%';
+      $('#progressNote').textContent = `Completed: ${done} / ${total}`;
+    }
+
+    /* ===== Actions ===== */
+    function toggleEdit(){
+      if(!editing){ const pw=prompt(t('enterPass')); if(pw!=='teacher'){ alert(t('wrongPass')); return; } editing=true; }
+      else { editing=false; }
+      render();
+    }
+    function startGame(){
+      // Reset board (no password), set timer to current inputs, respect countdown, then start
+      cards.forEach(c=>{c.revealed=false;c.completed=false});
+      teams.forEach(t=>t.score=0);
+      const m=parseInt(document.getElementById('minSet').value||'0',10);
+      const s=parseInt(document.getElementById('secSet').value||'0',10);
+      isCountdown=document.getElementById('countdownToggle').checked;
+      setTimer(m*60 + Math.min(59, Math.max(0, s)));
+      pauseTimer(); // ensure clean start
+      startTimer();
+      render();
+      // Optional: scroll to cards for whole‑class starts
+      const cardsEl=document.getElementById('cards');
+      if(cardsEl && cardsEl.scrollIntoView) cardsEl.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+    function addCardProtected(){ const pw=prompt(t('enterPass')); if(pw!=='teacher'){ alert(t('wrongPass')); return; } addCard(); }
+    function setColumns(n){ columns=Math.max(1,Math.min(6,parseInt(n||'1',10))); render(); }
+    function addTeam(){ teams.push({id:nextId(teams),name:`Team ${nextId(teams)}`,score:0}); render(); }
+    function editTeam(id,val){ teams=teams.map(x=>x.id===id?{...x,name:val}:x); }
+    function removeTeam(id){ teams=teams.filter(x=>x.id!==id); render(); }
+    function changeScore(id,d){ teams=teams.map(x=>x.id===id?{...x,score:x.score+d}:x); render(); }
+
+    function addCard(){ cards.push(DEFAULT_CARD(nextId(cards))); render(); }
+    function removeCard(id){ cards=cards.filter(c=>c.id!==id); render(); }
+    function toggleReveal(id){ cards=cards.map(c=>c.id===id?{...c,revealed:!c.revealed}:c); render(); }
+    function toggleComplete(id){ cards=cards.map(c=>c.id===id?{...c,completed:!c.completed}:c); render(); }
+    function editCard(id,field,val){ cards=cards.map(c=>{ if(c.id!==id)return c; if(field==='points')return {...c,points:parseInt(val||'0',10)}; if(field==='front_en')return {...c,front_en:val}; if(field==='back_en')return {...c,back_en:val}; if(field==='front_el')return {...c,front_el:val}; if(field==='back_el')return {...c,back_el:val}; return c;}); render(); }
+
+/* INSERT THIS NEW FUNCTION */
+function removeCardProtected(id){
+  const pw = prompt(t('enterPass'));
+  if (pw!=='teacher'){ alert(t('wrongPass')); return; }
+  removeCard(id);
+}
+
+    function shuffleCards(){ // reset and shuffle preserving edges
+      const arr=cards.map(c=>({...c,revealed:false,completed:false}));
+      for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}
+      cards=arr; render();
+    }
+    function resetAll(){ cards.forEach(c=>{c.revealed=false;c.completed=false}); teams.forEach(t=>t.score=0); resetTimer(); render(); }
+
+    /* ===== Timer ===== */
+    function updateTimer(){ document.getElementById('timer').textContent=timePretty(); }
+    function startTimer(){ if(timer) return; timer=setInterval(()=>{ if(isCountdown){ if(seconds>0){ seconds--; } } else { seconds++; } updateTimer(); if(isCountdown && seconds===0){ pauseTimer(); } },1000); }
+    function pauseTimer(){ clearInterval(timer); timer=null; }
+    function resetTimer(){ pauseTimer(); seconds=0; updateTimer(); }
+    function setTimer(sec){ seconds=Math.max(0,parseInt(sec||0,10)); updateTimer(); }
+    function setTimerFromInputs(){ const m=parseInt(document.getElementById('minSet').value||'0',10); const s=parseInt(document.getElementById('secSet').value||'0',10); setTimer(m*60+Math.min(59,Math.max(0,s))); isCountdown=document.getElementById('countdownToggle').checked; }
+
+    /* ===== Import / Export JSON ===== */
+    function buildPayload(){
+      return JSON.stringify({
+        title: $('#inp-title').value || t('title'),
+        mode: $('#sel-mode').value,
+        cols: columns,
+        cards,
+        teams
+      }, null, 2);
+    }
+    function exportJSON(){
+      const payload = buildPayload();
+      if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(payload).then(()=>alert('JSON copied to clipboard')).catch(exportJSONFile);
+      } else {
+        exportJSONFile();
+      }
+    }
+    function exportJSONFile(){
+      const payload = buildPayload();
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const dt = new Date();
+      const ts = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}_${String(dt.getHours()).padStart(2,'0')}${String(dt.getMinutes()).padStart(2,'0')}`;
+const titleSlug = ($('#inp-title').value || 'flip-card-station-race').replace(/\s+/g,'_');
+a.download = titleSlug + '_' + ts + '.json';
+
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+    document.getElementById('file-import').addEventListener('change', (e)=>{
+      const file = e.target.files && e.target.files[0]; if(!file) return; const reader=new FileReader();
+      reader.onload = ()=>{ try{ const obj=JSON.parse(reader.result);
+        if(obj.title) $('#inp-title').value = obj.title;
+        if(obj.mode) $('#sel-mode').value = obj.mode;
+        if(obj.cols) { columns = obj.cols; }
+        if(Array.isArray(obj.cards)) cards = obj.cards;
+        if(Array.isArray(obj.teams)) teams = obj.teams;
+        render();
+      }catch(err){ alert('Invalid JSON'); } };
+      reader.readAsText(file); e.target.value='';
+    });
+
+    /* ===== Language & Theme switch ===== */
+    document.getElementById('btn-lang').addEventListener('click',()=>{ LANG = LANG==='en' ? 'el' : 'en'; render(); })
+    document.getElementById('styleSel').addEventListener('change', e=>{ applyTheme(e.target.value); });
+
+    /* ===== Init ===== */
+    applyTheme('chalk'); // Chalkboard is now the default theme
+    document.getElementById('styleSel').value = 'chalk';
+    document.getElementById('inp-title').value = t('title');
+    render();
+  </script>
+</body>
+</html>
